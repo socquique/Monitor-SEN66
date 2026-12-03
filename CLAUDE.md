@@ -151,6 +151,13 @@ firmware 4.1) funcionando en GPIO17/18. Lo que se aprendió:
 
 ## Hecho, por si se busca
 
+- **Limpieza del ventilador y lectura del tactil (1.7.3)**, PR 3 y 4 de
+  sellwanger. `0x5607` **exige el sensor parado** (hoja de datos SEN6x 1.0,
+  4.8.23): midiendo devuelve ACK y no gira, asi que hasta la 1.7.2 ni el boton
+  ni la limpieza semanal hacian nada. Va por `fan_clean_run()`, unos 12,5 s sin
+  lecturas. Y el tactil ya no usa `lvgl_port_add_touch()`, que aborta con una
+  sola lectura fallida: no volver a el sin mirar si Espressif quito ese
+  `ESP_ERROR_CHECK`.
 - **Sonometro (1.4.0)**. Los micros van a un **ES7210 en 0x40**, no al ES8311.
   Driver a mano (el oficial usa la API vieja de I2C). Tres trampas, una OTA
   cada una: sondear con un registro de ID inventado da NACK (usar
