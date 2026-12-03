@@ -28,9 +28,13 @@ static bool s_disp_on = true;
 // ----------------------------------------------------------------- tactil
 // Sustituto de lvgl_port_add_touch(): hace exactamente lo mismo salvo en una
 // cosa, la lectura NO aborta. esp_lvgl_port envuelve esp_lcd_touch_read_data()
-// en ESP_ERROR_CHECK, y un NACK esporadico del CST9217 -visto justo al
-// arrancar la radio WiFi- reiniciaba el aparato entero. Con el rollback OTA
-// activo, ese panic en el primer arranque descartaba ademas la imagen nueva.
+// en ESP_ERROR_CHECK, y una respuesta invalida esporadica del CST9217 -vista
+// justo al arrancar la radio WiFi- reiniciaba el aparato entero. El error era
+// 0x108 (ESP_ERR_INVALID_RESPONSE), que en el driver solo sale cuando el byte
+// de confirmacion no es 0xAB: el I2C llego a leer. Un NACK de verdad se
+// reintenta 5 veces y sale como ESP_FAIL; aqui se toleran los dos. Si alguien
+// activa el rollback OTA (aqui no lo esta), ese panic en el primer arranque
+// descartaria ademas la imagen nueva.
 // Un fallo de lectura del tactil significa "no hay toque", no "muere".
 // (Upstream: esp-bsp #700; el arreglo de 2.7.2 solo cubre el caso del encoder.)
 static lv_indev_t *s_touch_indev;

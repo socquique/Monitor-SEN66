@@ -66,7 +66,10 @@ esp_err_t sen66_read_status(uint32_t *status);
 esp_err_t sen66_reset(void);
 
 // Arranca la limpieza del ventilador (10 s a maxima velocidad). Recomendado
-// una vez por semana; el sensor debe estar midiendo.
+// una vez por semana. Exige el sensor PARADO (hoja de datos SEN6x 1.0, 4.8.23:
+// "Available in: Idle mode"); midiendo devuelve ACK y el ventilador no gira
+// (visto por el autor del PR 4 con el firmware 4.0 del sensor). Hay que
+// esperar >= 10 s antes de sen66_start(). Usar fan_clean_run() de app_main.
 esp_err_t sen66_fan_clean(void);
 
 // Recalibracion forzada del CO2 a un valor de referencia conocido (p.ej.

@@ -232,7 +232,7 @@ static const char k_page[] =
 " const r=await fetch('/api/settings',{method:'POST',body:JSON.stringify(d)});\n"
 " document.getElementById('msg').textContent=r.ok?'Guardado. Reiniciando...':'Error al guardar'};\n"
 "async function post(u){const r=await fetch(u,{method:'POST'});\n"
-" document.getElementById('msg').textContent=r.ok?'Hecho':'Error'}\n"
+" document.getElementById('msg').textContent=(r.ok?'':'Error: ')+await r.text()}\n"
 "async function recal(){const p=document.getElementById('frc').value;\n"
 " const m=document.getElementById('frcmsg');\n"
 " if(!confirm('Recalibrar el CO2 a '+p+' ppm? Queda guardado en el sensor.'))return;\n"
