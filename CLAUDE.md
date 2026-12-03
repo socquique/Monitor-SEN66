@@ -158,6 +158,11 @@ firmware 4.1) funcionando en GPIO17/18. Lo que se aprendió:
   lecturas. Y el tactil ya no usa `lvgl_port_add_touch()`, que aborta con una
   sola lectura fallida: no volver a el sin mirar si Espressif quito ese
   `ESP_ERROR_CHECK`.
+  **Medido en la placa (03-12-2026)**: el ruido sube de -70 a -59 dBFS durante
+  10 s, la primera lectura vuelve a los 14 s y el CO2 a los 19. VOC y NOx dan
+  **0 unos 45 s** y luego el VOC se quedo en 37 cuando antes marcaba 81, siete
+  minutos despues. No es el 100 de un algoritmo recien borrado, pero no esta
+  claro si es el sensor enfriandose o el aire: mirarlo en el historico.
 - **Sonometro (1.4.0)**. Los micros van a un **ES7210 en 0x40**, no al ES8311.
   Driver a mano (el oficial usa la API vieja de I2C). Tres trampas, una OTA
   cada una: sondear con un registro de ID inventado da NACK (usar
